@@ -1,0 +1,89 @@
+Creating the FTP files
+Step 1: Install vsftpd
+sudo apt update
+sudo apt install vsftpd -y
+
+🔹 Step 2: Start and Enable the FTP Server
+sudo systemctl start vsftpd
+sudo systemctl enable vsftpd
+
+
+If systemctl doesn't work in your environment (like LabEx), try running:
+
+sudo service vsftpd start
+
+🔹 Step 3: Create a User (Optional for Isolated Access)
+sudo adduser ftpuser
+
+
+Give it a password when prompted.
+
+🔹 Step 4: Create FTP Directory and File
+
+Create a directory for FTP files:
+
+sudo mkdir -p /home/ftpuser/ftp/files
+
+
+Set permissions:
+
+sudo chown -R ftpuser:ftpuser /home/ftpuser/ftp
+sudo chmod -R 755 /home/ftpuser/ftp
+
+
+Create a file:
+
+echo "This is a test FTP file" > /home/ftpuser/ftp/files/test.txt
+
+🔹 Step 5: Configure vsftpd (Optional for More Access)
+
+Edit the config:
+
+sudo nano /etc/vsftpd.conf
+
+
+Make sure the following lines are set:
+
+listen=YES
+anonymous_enable=NO
+local_enable=YES
+write_enable=YES
+chroot_local_user=YES
+allow_writeable_chroot=YES
+
+
+Then restart:
+
+sudo systemctl restart vsftpd
+
+
+Or:
+
+sudo service vsftpd restart
+
+🔹 Step 6: Connect Using an FTP Client
+From another Linux system:
+ftp ftpuser@localhost
+
+
+Then:
+
+cd ftp/files
+get test.txt
+
+🔹 Optional: Use a GUI FTP Client (e.g., FileZilla)
+
+Host: 127.0.0.1 or your IP address
+
+Username: ftpuser
+
+Password: (your password)
+
+Port: 21
+
+🧾 Summary
+Task	Command
+Install FTP server	sudo apt install vsftpd
+Create file	echo "text" > /path/to/file.txt
+Start server	sudo service vsftpd start
+FTP access	ftp ftpuser@localhost
